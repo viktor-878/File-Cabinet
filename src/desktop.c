@@ -40,8 +40,8 @@
 #include <Xm/PushB.h>
 #include <Xm/MwmUtil.h>
 
-#include <yk/entry.h>
-#include <yk/style.h>
+#include <Yk/entry.h>
+#include <Yk/style.h>
 #include "callbacks.h"
 #include "desktop.h"
 #include "desktop_prefs.h"
