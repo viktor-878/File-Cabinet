@@ -11,6 +11,7 @@
 #include "deskapp.h"
 #include "dialogs.h"
 #include "desktop.h"
+#include "filepicker.h"
 #include "launch.h"
 #include "state.h"
 #include "util.h"
@@ -102,13 +103,17 @@ void activate_item(const char *name)
     join_path(full, sizeof(full), current_path, name);
 
     if (stat(full, &st) == 0 && S_ISDIR(st.st_mode)) {
-        if (is_deskapp_bundle(full)) {
+        /* In dialog mode we're picking a file, not launching apps: always
+         * step into a bundle instead, so its contents can be browsed/chosen. */
+        if (!dialog_mode && is_deskapp_bundle(full)) {
             char err[256];
             if (!launch_deskapp(full, err, sizeof(err)))
                 show_error_dialog(gridContainer, err);
         } else {
             change_directory(name);
         }
+    } else if (dialog_mode) {
+        dialog_activate_file(name);
     } else {
         open_with_default_app(full);
     }

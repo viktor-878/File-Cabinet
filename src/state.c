@@ -2,6 +2,13 @@
 
 Boolean desktop_mode = False;
 Boolean dialog_mode  = False;
+Boolean dialog_save_mode = False;
+
+char dialog_title[256]        = "";
+char dialog_default_name[256] = "";
+
+Widget dialogNameText     = NULL;
+Widget dialogActionButton = NULL;
 
 char current_path[PATH_MAX] = "/";
 

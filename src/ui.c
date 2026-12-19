@@ -7,6 +7,7 @@
 #include "ui.h"
 #include "callbacks.h"
 #include "config.h"
+#include "filepicker.h"
 #include "menus.h"
 #include "state.h"
 #include "view.h"
@@ -50,14 +51,28 @@ static Widget create_breadcrumb_bar(Widget parent, Widget menuBar)
     return urlOuterForm;
 }
 
-static Widget create_status_bar(Widget parent)
+/*
+ * `bottom_anchor`, when non-NULL, is a widget the status bar should sit
+ * above instead of the form's bottom edge - used in dialog mode to make
+ * room for the action bar (Cancel / Open or Save) underneath it.
+ */
+static Widget create_status_bar(Widget parent, Widget bottom_anchor)
 {
     Widget statusForm = XmCreateForm(parent, "statusForm", NULL, 0);
-    XtVaSetValues(statusForm,
-        XmNbottomAttachment, XmATTACH_FORM,
-        XmNleftAttachment,   XmATTACH_FORM,
-        XmNrightAttachment,  XmATTACH_FORM,
-        NULL);
+    if (bottom_anchor) {
+        XtVaSetValues(statusForm,
+            XmNbottomAttachment, XmATTACH_WIDGET,
+            XmNbottomWidget,     bottom_anchor,
+            XmNleftAttachment,   XmATTACH_FORM,
+            XmNrightAttachment,  XmATTACH_FORM,
+            NULL);
+    } else {
+        XtVaSetValues(statusForm,
+            XmNbottomAttachment, XmATTACH_FORM,
+            XmNleftAttachment,   XmATTACH_FORM,
+            XmNrightAttachment,  XmATTACH_FORM,
+            NULL);
+    }
     XtManageChild(statusForm);
 
     statusLabel = XmCreateLabel(statusForm, "statusLabel", NULL, 0);
@@ -144,7 +159,9 @@ void build_main_ui(Widget toplevel)
 
     Widget menuBar       = create_menu_bar(mainMasterForm);
     Widget urlOuterForm  = create_breadcrumb_bar(mainMasterForm, menuBar);
-    Widget statusForm    = create_status_bar(mainMasterForm);
+
+    Widget dialogBar  = dialog_mode ? build_dialog_action_bar(mainMasterForm) : NULL;
+    Widget statusForm = create_status_bar(mainMasterForm, dialogBar);
 
     create_file_container(mainMasterForm, urlOuterForm, statusForm);
     create_popup_menus(gridContainer);

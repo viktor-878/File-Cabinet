@@ -11,6 +11,7 @@
 #include "actions.h"
 #include "deskapp.h"
 #include "dialogs.h"
+#include "filepicker.h"
 #include "fsops.h"
 #include "nav.h"
 #include "state.h"
@@ -139,7 +140,12 @@ void refresh_cb(Widget w, XtPointer client_data, XtPointer call_data)
 
 void exit_cb(Widget w, XtPointer client_data, XtPointer call_data)
 {
-    exit(0);
+    /* File > Exit in dialog mode should behave like Cancel: no path on
+     * stdout, exit status 1, so a caller can't mistake it for a choice. */
+    if (dialog_mode)
+        dialog_cancel();
+    else
+        exit(0);
 }
 
 void icon_view_cb(Widget w, XtPointer client_data, XtPointer call_data)

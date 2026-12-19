@@ -54,7 +54,18 @@ Widget create_menu_bar(Widget parent)
     XtManageChild(menuBar);
 
     Widget filePane = add_menu(menuBar, "File");
-    add_item(filePane, "Open",          "<Key>Return", "Enter",  context_menu_cb, (XtPointer)"open");
+    /*
+     * In dialog mode the Name field (Save mode) relies on Return falling
+     * through to the action bar's default button (see filepicker.c); a
+     * global "Open" accelerator on Return would fire first and steal it
+     * regardless of focus, so it's left unbound there. Activating the
+     * selected item with Return still works via XmContainer's own built-in
+     * default-action key binding.
+     */
+    add_item(filePane, "Open",
+             dialog_mode ? NULL : "<Key>Return",
+             dialog_mode ? NULL : "Enter",
+             context_menu_cb, (XtPointer)"open");
     add_item(filePane, "Show App Contents", NULL, NULL, context_menu_cb, (XtPointer)"contents");
     add_item(filePane, "New Folder...", "Ctrl<Key>n",  "Ctrl+N", new_folder_cb,   NULL);
     add_item(filePane, "Refresh",       "<Key>F5",     "F5",     refresh_cb,      NULL);

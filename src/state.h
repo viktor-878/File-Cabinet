@@ -9,7 +9,23 @@
 /* True when running as the desktop window (--desktop): current_path is then
  * the desktop folder and never changes. */
 extern Boolean desktop_mode;
+
+/* True when running as a file-selection dialog (--dialog --open/--save),
+ * e.g. on behalf of another application. See filepicker.h. */
 extern Boolean dialog_mode;
+/* Only meaningful when dialog_mode is True: True picks a name to save as,
+ * False picks an existing file to open. */
+extern Boolean dialog_save_mode;
+
+/* Dialog window title; defaults to "Open File" / "Save File" if left empty. */
+extern char dialog_title[256];
+/* Save mode's initial file name (defaults to "Untitled" if left empty). */
+extern char dialog_default_name[256];
+
+/* The action bar's widgets while in dialog mode (NULL otherwise, or NULL for
+ * dialogNameText outside Save mode). See filepicker.c. */
+extern Widget dialogNameText;
+extern Widget dialogActionButton;
 
 /* Current directory */
 extern char current_path[PATH_MAX];

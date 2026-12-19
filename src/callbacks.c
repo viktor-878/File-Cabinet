@@ -7,6 +7,7 @@
 
 #include "callbacks.h"
 #include "entries.h"
+#include "filepicker.h"
 #include "nav.h"
 #include "state.h"
 #include "view.h"
@@ -20,6 +21,7 @@ void container_select_cb(Widget w, XtPointer client, XtPointer call)
         entry_name_of(cbs->selected_items[0], selected_node_name, sizeof(selected_node_name));
 
     update_status_bar();
+    dialog_on_selection_changed();
 }
 
 void container_default_action_cb(Widget w, XtPointer client, XtPointer call)
@@ -74,6 +76,7 @@ void container_btn_handler(Widget w, XtPointer client, XEvent *ev, Boolean *cont
     }
 
     update_status_bar();
+    dialog_on_selection_changed();
 
     if (menu) {
         XmMenuPosition(menu, &ev->xbutton);
