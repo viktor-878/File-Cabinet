@@ -46,6 +46,10 @@ Widget create_menu_bar(Widget parent)
         XmNtopAttachment,   XmATTACH_FORM,
         XmNleftAttachment,  XmATTACH_FORM,
         XmNrightAttachment, XmATTACH_FORM,
+	XmNresizeHeight, False,
+	XmNheight, 21,
+	XmNshadowThickness, 1,
+        XmNspacing, 0,
         NULL);
     XtManageChild(menuBar);
 
