@@ -61,7 +61,7 @@
 #include <Xm/FileSB.h>
 #include <Xm/Separator.h>
 
-#include <yk/style.h>
+#include <Yk/style.h>
 
 #include "desktop.h"
 #include "desktop_prefs.h"
