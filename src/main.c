@@ -17,8 +17,8 @@
 #include <X11/Xlib.h>
 #include <X11/Xproto.h>
 
-#include <yk/style.h>
-#include <yk/window.h>
+#include <Yk/style.h>
+#include <Yk/window.h>
 
 #include "desktop.h"
 #include "icons.h"
