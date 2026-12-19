@@ -9,8 +9,8 @@
 #include <limits.h>
 #include <sys/stat.h>
 
-#include <yk/bundle.h>
-#include <yk/entry.h>
+#include <Yk/bundle.h>
+#include <Yk/entry.h>
 
 #include "deskapp.h"
 #include "util.h"
