@@ -9,6 +9,7 @@
 /* True when running as the desktop window (--desktop): current_path is then
  * the desktop folder and never changes. */
 extern Boolean desktop_mode;
+extern Boolean dialog_mode;
 
 /* Current directory */
 extern char current_path[PATH_MAX];

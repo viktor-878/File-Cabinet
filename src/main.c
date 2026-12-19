@@ -45,6 +45,28 @@ static Boolean take_desktop_flag(int *argc, char **argv)
     for (int i = 1; i < *argc; i++) {
         if (strcmp(argv[i], "--desktop") != 0)
             continue;
+	    
+        memmove(&argv[i], &argv[i + 1], (size_t)(*argc - i) * sizeof(char *));
+        (*argc)--;
+        i--;
+        found = True;
+    }
+    return found;
+}
+
+static Boolean take_dialog_flag(int *argc, char **argv)
+{
+    Boolean found = False;
+
+    for (int i = 1; i < *argc; i++) {
+        if (strcmp(argv[i], "--dialog") != 0)
+            continue;
+	    
+	if (strcmp(argv[i], "--open") != 0) { // type of dialog required
+            continue;
+	} else if (strcmp(argv[i], "--save") != 0) {
+            continue;
+	}
         memmove(&argv[i], &argv[i + 1], (size_t)(*argc - i) * sizeof(char *));
         (*argc)--;
         i--;
@@ -74,6 +96,7 @@ int main(int argc, char **argv)
     Widget toplevel;
 
     desktop_mode = take_desktop_flag(&argc, argv);
+    dialog_mode = take_dialog_flag(&argc, argv);
     Boolean open_deskprefs = take_desktopprefs_flag(&argc, argv);
     if (desktop_mode) {
         if (desktop_resolve_dir(current_path, sizeof(current_path)) != 0)
