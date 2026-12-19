@@ -10,10 +10,10 @@
 
 /* libYekara: gzi_* image archive API, yk_find_filetype & friends.
  * If the file-type functions live in another yk header, add it here. */
-#include <yk/gzi.h>
-#include <yk/style.h>
-#include <yk/bundle.h>
-#include <yk/entry.h>
+#include <Yk/gzi.h>
+#include <Yk/style.h>
+#include <Yk/bundle.h>
+#include <Yk/entry.h>
 
 #include "icons.h"
 #include "config.h"
